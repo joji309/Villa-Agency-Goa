@@ -1,10 +1,12 @@
-Villa Agency (Django)
+﻿Villa-Agency-Goa
+
+Full Stack Website for Villa Agency
 
 Project set up for a local development environment. IMPORTANT: do not commit passwords or other secrets to the repository. Instead follow the safe instructions below to create an admin account.
 
 Admin account (do NOT publish the password in the repository):
 - Username: jojivictor
-- Password: developer@villa (not stored here; create locally using the steps below)
+- Password: (create locally using the steps below)
 
 Quick setup
 
@@ -36,7 +38,7 @@ python manage.py createsuperuser --username jojivictor --email you@example.com
 
 ```bash
 # set the password in the environment only for this command session
-set DJANGO_SUPERUSER_PASSWORD=your_password   # Windows Powershell: $env:DJANGO_SUPERUSER_PASSWORD = "your_password"
+# Windows PowerShell: $env:DJANGO_SUPERUSER_PASSWORD = "your_password"
 python manage.py createsuperuser --noinput --username jojivictor --email you@example.com
 ```
 
@@ -52,4 +54,4 @@ Security notes
 - Use a `.env` file (listed in `.gitignore`) or GitHub Secrets for CI workflows.
 - If you must share access with a teammate, use a password manager or add them as a collaborator on the GitHub repository (do not add credentials to the repo description).
 
-If you want, I can prepare a `.env.example`, `.gitignore`, and show the exact `git` commands to push to `https://github.com/joji309/Villa-Agency-Goa` without storing the password in the repo.
+If you want, I can prepare additional helper files (.env.example, .gitignore) or show the exact `git` commands to push to `https://github.com/joji309/Villa-Agency-Goa` without storing the password in the repo.
