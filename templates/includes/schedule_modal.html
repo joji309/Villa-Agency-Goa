@@ -1,0 +1,84 @@
+<div class="modal fade" id="scheduleVisitModal" tabindex="-1" aria-labelledby="scheduleVisitModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content" style="border-radius: 15px; border: none; box-shadow: 0px 0px 25px rgba(0, 0, 0, 0.15); overflow: hidden;">
+      
+      <!-- Header -->
+      <div class="modal-header" style="background-color: #1e1e1e; color: white; border-bottom: none; padding: 20px 25px;">
+        <h5 class="modal-title" id="scheduleVisitModalLabel" style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 20px;">
+          <i class="fa fa-calendar-alt" style="color: #f35525; margin-right: 10px;"></i>Schedule a Visit
+        </h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <!-- Body / Form -->
+      <div class="modal-body" style="padding: 25px;">
+        
+        <!-- Form Container -->
+        <div id="visit-form-container">
+          <p class="text-muted mb-4" style="font-size: 14px; line-height: 22px;">
+            Fill out the details below to schedule an in-person or virtual property tour. Our representative will contact you shortly to confirm the appointment.
+          </p>
+          
+          <form id="visit-schedule-form" method="post">
+            {% csrf_token %}
+            
+            <div class="mb-3">
+              <label for="id_property" class="form-label" style="font-weight: 600; font-size: 14px; color: #1e1e1e;">Select Property</label>
+              <select name="property" id="id_property" class="form-select" style="border-radius: 8px; border: 1px solid #ddd; padding: 10px 15px; font-size: 14px;">
+                <option value="">General Inquiry (No Specific Property)</option>
+                {% for prop in all_properties %}
+                  <option value="{{ prop.id }}">{{ prop.title }} ({{ prop.get_category_display }})</option>
+                {% endfor %}
+              </select>
+            </div>
+            
+            <div class="mb-3">
+              <label for="id_name" class="form-label" style="font-weight: 600; font-size: 14px; color: #1e1e1e;">Full Name</label>
+              <input type="text" name="name" id="id_name" class="form-control" placeholder="Your Full Name..." required style="border-radius: 8px; border: 1px solid #ddd; padding: 10px 15px; font-size: 14px;">
+            </div>
+
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <label for="id_email" class="form-label" style="font-weight: 600; font-size: 14px; color: #1e1e1e;">Email Address</label>
+                <input type="email" name="email" id="id_email" class="form-control" placeholder="Your Email..." required style="border-radius: 8px; border: 1px solid #ddd; padding: 10px 15px; font-size: 14px;">
+              </div>
+              <div class="col-md-6">
+                <label for="id_phone" class="form-label" style="font-weight: 600; font-size: 14px; color: #1e1e1e;">Phone Number</label>
+                <input type="text" name="phone" id="id_phone" class="form-control" placeholder="Your Phone..." required style="border-radius: 8px; border: 1px solid #ddd; padding: 10px 15px; font-size: 14px;">
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="id_visit_date" class="form-label" style="font-weight: 600; font-size: 14px; color: #1e1e1e;">Preferred Visit Date</label>
+              <input type="date" name="visit_date" id="id_visit_date" class="form-control" required style="border-radius: 8px; border: 1px solid #ddd; padding: 10px 15px; font-size: 14px;">
+            </div>
+
+            <div class="mb-4">
+              <label for="id_message" class="form-label" style="font-weight: 600; font-size: 14px; color: #1e1e1e;">Message</label>
+              <textarea name="message" id="id_message" class="form-control" rows="3" placeholder="Special requests, questions or virtual visit preference..." style="border-radius: 8px; border: 1px solid #ddd; padding: 10px 15px; font-size: 14px; resize: none;"></textarea>
+            </div>
+
+            <button type="submit" class="btn w-100 py-2 text-white" style="background-color: #f35525; border: none; font-weight: 600; border-radius: 8px; transition: all 0.3s ease;">
+              Confirm Schedule
+            </button>
+          </form>
+        </div>
+
+        <!-- Success Animation Container (Hidden by default) -->
+        <div id="visit-success-container" class="text-center py-5" style="display: none;">
+          <div class="mb-4" style="color: #f35525;">
+            <i class="fa fa-check-circle fa-5x animate__animated animate__zoomIn"></i>
+          </div>
+          <h4 style="font-family: 'Poppins', sans-serif; font-weight: 700; color: #1e1e1e; margin-bottom: 10px;">Booking Confirmed!</h4>
+          <p class="success-msg text-muted" style="font-size: 14px; line-height: 22px; padding: 0 10px;">
+            Your visit schedule request has been submitted successfully.
+          </p>
+          <button type="button" class="btn text-white mt-4 px-4" data-bs-dismiss="modal" style="background-color: #1e1e1e; border: none; border-radius: 8px; font-weight: 600;">
+            Close Window
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

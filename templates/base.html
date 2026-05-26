@@ -1,0 +1,242 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <title>{% block title %}{{ site_settings.site_name }} - Real Estate{% endblock %}</title>
+
+    <!-- Bootstrap core CSS -->
+    <link href="{% static 'vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+
+    <!-- Additional CSS Files -->
+    <link rel="stylesheet" href="{% static 'assets/css/fontawesome.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/templatemo-villa-agency.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/owl.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/animate.css' %}">
+    <link rel="stylesheet" href="https://unpkg.com/swiper@7/swiper-bundle.min.css"/>
+    
+    {% block extra_css %}{% endblock %}
+  </head>
+
+<body>
+
+  <!-- ***** Preloader Start ***** -->
+  <div id="js-preloader" class="js-preloader">
+    <div class="preloader-inner">
+      <span class="dot"></span>
+      <div class="dots">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </div>
+  <!-- ***** Preloader End ***** -->
+
+  <div class="sub-header">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-8 col-md-8">
+          <ul class="info">
+            <li><i class="fa fa-envelope"></i> {{ site_settings.email }}</li>
+            <li><i class="fa fa-map"></i> {{ site_settings.address }}</li>
+          </ul>
+        </div>
+        <div class="col-lg-4 col-md-4">
+          <ul class="social-links">
+            {% if site_settings.facebook_url %}<li><a href="{{ site_settings.facebook_url }}"><i class="fab fa-facebook"></i></a></li>{% endif %}
+            {% if site_settings.twitter_url %}<li><a href="{{ site_settings.twitter_url }}" target="_blank"><i class="fab fa-twitter"></i></a></li>{% endif %}
+            {% if site_settings.linkedin_url %}<li><a href="{{ site_settings.linkedin_url }}"><i class="fab fa-linkedin"></i></a></li>{% endif %}
+            {% if site_settings.instagram_url %}<li><a href="{{ site_settings.instagram_url }}"><i class="fab fa-instagram"></i></a></li>{% endif %}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ***** Header Area Start ***** -->
+  <header class="header-area header-sticky">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <nav class="main-nav">
+                    <!-- ***** Logo Start ***** -->
+                    <a href="{% url 'home' %}" class="logo">
+                        {% if site_settings.logo_image %}
+                            <img src="{{ site_settings.logo_image.url }}" alt="{{ site_settings.site_name }}" style="max-height: 45px;">
+                        {% else %}
+                            <h1>{{ site_settings.logo_text }}</h1>
+                        {% endif %}
+                    </a>
+                    <!-- ***** Logo End ***** -->
+                    <!-- ***** Menu Start ***** -->
+                    <ul class="nav">
+                      <li><a href="{% url 'home' %}" class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">Home</a></li>
+                      <li><a href="{% url 'properties' %}" class="{% if request.resolver_match.url_name == 'properties' %}active{% endif %}">Properties</a></li>
+                      <li><a href="{% if default_property_slug %}{% url 'property_detail' slug=default_property_slug %}{% else %}#{% endif %}" class="{% if request.resolver_match.url_name == 'property_detail' %}active{% endif %}">Property Details</a></li>
+                      <li><a href="{% url 'contact' %}" class="{% if request.resolver_match.url_name == 'contact' %}active{% endif %}">Contact Us</a></li>
+                      <li><a href="#" data-bs-toggle="modal" data-bs-target="#scheduleVisitModal"><i class="fa fa-calendar"></i> Schedule a visit</a></li>
+                  </ul>   
+                    <a class='menu-trigger'>
+                        <span>Menu</span>
+                    </a>
+                    <!-- ***** Menu End ***** -->
+                </nav>
+            </div>
+        </div>
+    </div>
+  </header>
+  <!-- ***** Header Area End ***** -->
+
+  {% block content %}{% endblock %}
+
+  <footer class="{% block footer_class %}{% endblock %}">
+    <div class="container">
+      <div class="col-lg-12">
+        <p>{{ site_settings.copyright_text }} 
+        
+        Design: <a rel="nofollow" href="https://templatemo.com" target="_blank">TemplateMo</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Reusable Schedule Visit Modal -->
+  {% include 'includes/schedule_modal.html' %}
+
+  <!-- Scripts -->
+  <!-- Bootstrap core JavaScript -->
+  <script src="{% static 'vendor/jquery/jquery.min.js' %}"></script>
+  <script src="{% static 'vendor/bootstrap/js/bootstrap.min.js' %}"></script>
+  <script src="{% static 'assets/js/isotope.min.js' %}"></script>
+  <script src="{% static 'assets/js/owl-carousel.js' %}"></script>
+  <script src="{% static 'assets/js/counter.js' %}"></script>
+  <script src="{% static 'assets/js/custom.js' %}"></script>
+
+  <!-- Premium Form and Modal Interaction Script -->
+  <script>
+    $(document).ready(function() {
+      // Set CSRF token for AJAX setup
+      function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+          const cookies = document.cookie.split(';');
+          for (let i = 0; i < cookies.length; i++) {
+            const cookie = cookies[i].trim();
+            if (cookie.substring(0, name.length + 1) === (name + '=')) {
+              cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+              break;
+            }
+          }
+        }
+        return cookieValue;
+      }
+      const csrftoken = getCookie('csrftoken');
+
+      $.ajaxSetup({
+        beforeSend: function(xhr, settings) {
+          if (!/^(GET|HEAD|OPTIONS|TRACE)$/i.test(settings.type) && !this.crossDomain) {
+            xhr.setRequestHeader("X-CSRFToken", csrftoken);
+          }
+        }
+      });
+
+      // Handle general schedule visit button
+      $('[data-bs-target="#scheduleVisitModal"]').click(function() {
+        // Clear selected property by default
+        $('#id_property').val('');
+      });
+
+      // Handle card-specific visit schedule click
+      $(document).on('click', '.schedule-visit-btn', function(e) {
+        e.preventDefault();
+        const propertyId = $(this).data('property-id');
+        if (propertyId) {
+          $('#id_property').val(propertyId);
+        }
+        $('#scheduleVisitModal').modal('show');
+      });
+
+      // Handle visit form submission via AJAX
+      $('#visit-schedule-form').submit(function(e) {
+        e.preventDefault();
+        const $form = $(this);
+        const $submitBtn = $form.find('button[type="submit"]');
+        const originalText = $submitBtn.text();
+        
+        $submitBtn.prop('disabled', true).text('Booking...');
+
+        $.ajax({
+          url: "{% url 'schedule_visit' %}",
+          type: "POST",
+          data: $form.serialize(),
+          success: function(response) {
+            if (response.success) {
+              // Show premium success screen inside modal
+              $('#visit-form-container').hide();
+              $('#visit-success-container').fadeIn().find('.success-msg').text(response.message);
+              $form.trigger('reset');
+            } else {
+              // Display errors
+              alert('Error booking visit: ' + JSON.stringify(response.errors));
+            }
+          },
+          error: function() {
+            alert('Something went wrong. Please try again.');
+          },
+          complete: function() {
+            $submitBtn.prop('disabled', false).text(originalText);
+          }
+        });
+      });
+
+      // Reset modal when closed
+      $('#scheduleVisitModal').on('hidden.bs.modal', function () {
+        $('#visit-success-container').hide();
+        $('#visit-form-container').show();
+      });
+
+      // Contact form submission via AJAX
+      $('#contact-form').submit(function(e) {
+        e.preventDefault();
+        const $form = $(this);
+        const $submitBtn = $form.find('#form-submit');
+        const originalText = $submitBtn.text();
+
+        $submitBtn.prop('disabled', true).text('Sending...');
+
+        $.ajax({
+          url: "{% url 'contact' %}",
+          type: "POST",
+          data: $form.serialize(),
+          success: function(response) {
+            if (response.success) {
+              // Show beautiful success notification
+              $form.html('<div class="alert alert-success text-center py-4" role="alert" style="border-radius: 10px; border: none; background-color: #fef0eb; color: #f35525;">' +
+                         '<i class="fa fa-check-circle fa-3x mb-3" style="display: block;"></i>' +
+                         '<h5>Thank you, ' + response.name + '!</h5>' +
+                         '<p class="mb-0 mt-2">' + response.message + '</p>' +
+                         '</div>');
+            } else {
+              alert('Error sending message: ' + JSON.stringify(response.errors));
+            }
+          },
+          error: function() {
+            alert('Something went wrong. Please try again.');
+          },
+          complete: function() {
+            $submitBtn.prop('disabled', false).text(originalText);
+          }
+        });
+      });
+    });
+  </script>
+
+  {% block extra_js %}{% endblock %}
+
+  </body>
+</html>
