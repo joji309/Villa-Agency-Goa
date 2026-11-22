@@ -1,57 +1,61 @@
-﻿Villa-Agency-Goa
+﻿﻿# Villa Agency (Django)
 
-Full Stack Website for Villa Agency
+A full-stack real estate website built with Django, featuring property listings, contact forms, visit scheduling, and a customized admin panel (Jazzmin).
 
-Project set up for a local development environment. IMPORTANT: do not commit passwords or other secrets to the repository. Instead follow the safe instructions below to create an admin account.
-
-Admin account (do NOT publish the password in the repository):
-- Username: jojivictor
-- Password: (create locally using the steps below)
-
-Quick setup
-
-1. Create and activate a virtual environment, install requirements:
+## Quick Setup (Local Development)
 
 ```bash
+# Clone the repo
+git clone https://github.com/joji309/Villa-Agency-Goa.git
+cd Villa-Agency-Goa
+
+# Create and activate virtual environment
 python -m venv .venv
-.venv\Scripts\activate   # Windows
+# Windows:
+.venv\Scripts\activate
+# macOS/Linux:
+source .venv/bin/activate
+
+# Install dependencies
 pip install -r requirements.txt
-```
 
-2. Apply migrations and collect static files:
+# Copy env file and edit values
+cp .env.example .env
 
-```bash
+# Run migrations
 python manage.py migrate
+
+# Create superuser
+python manage.py createsuperuser
+
+# Collect static files
 python manage.py collectstatic --noinput
-```
 
-3. Create the admin (safe options)
-
-- Interactive (recommended):
-
-```bash
-python manage.py createsuperuser --username jojivictor --email you@example.com
-# follow the prompts to set a secure password
-```
-
-- Automated (use with caution — do NOT commit the password):
-
-```bash
-# set the password in the environment only for this command session
-# Windows PowerShell: $env:DJANGO_SUPERUSER_PASSWORD = "your_password"
-python manage.py createsuperuser --noinput --username jojivictor --email you@example.com
-```
-
-4. Run the development server:
-
-```bash
+# Run dev server
 python manage.py runserver
 ```
 
-Security notes
+## Production Deployment
 
-- Never commit real passwords or secrets to the repository or project description on GitHub.
-- Use a `.env` file (listed in `.gitignore`) or GitHub Secrets for CI workflows.
-- If you must share access with a teammate, use a password manager or add them as a collaborator on the GitHub repository (do not add credentials to the repo description).
+This project is configured for production with:
+- **WhiteNoise** for serving static files
+- **Gunicorn** as the WSGI server
+- **dj-database-url** for database configuration via `DATABASE_URL`
+- **python-dotenv** for `.env` file support
+- Environment-based `SECRET_KEY`, `DEBUG`, `ALLOWED_HOSTS`, and `CSRF_TRUSTED_ORIGINS`
 
-If you want, I can prepare additional helper files (.env.example, .gitignore) or show the exact `git` commands to push to `https://github.com/joji309/Villa-Agency-Goa` without storing the password in the repo.
+### Environment Variables
+
+| Variable | Description | Example |
+|---|---|---|
+| `SECRET_KEY` | Django secret key | A long random string |
+| `DJANGO_DEBUG` | Enable debug mode | `False` |
+| `DATABASE_URL` | Database connection string | `sqlite:///db.sqlite3` |
+| `ALLOWED_HOSTS` | Comma-separated hostnames | `myapp.onrender.com` |
+| `CSRF_TRUSTED_ORIGINS` | Comma-separated origins | `https://myapp.onrender.com` |
+
+## Security Notes
+
+- Never commit `.env` or `db.sqlite3` to version control.
+- Always use a strong, unique `SECRET_KEY` in production.
+- Set `DJANGO_DEBUG=False` in production.
